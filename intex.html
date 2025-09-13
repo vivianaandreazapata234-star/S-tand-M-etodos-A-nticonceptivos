@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Visita nuestro Stand de Métodos Anticonceptivos ❤️⚪</title>
+  <style>
+    :root{--bg:#fff5f5;--card:#ffffff;--accent:#c53030;--accent-2:#f87171;--text:#330000;--muted:#7a1c1c}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial;color:var(--text);background:linear-gradient(180deg,var(--bg),#ffffff);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:980px;margin:48px auto;padding:24px}
+
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:14px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:white;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-size:20px}
+    h1{margin:0;font-size:26px}
+    p.lead{margin:6px 0 0;color:white}
+
+    .hero{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-top:22px;align-items:start}
+    .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 6px 20px rgba(51,0,0,0.08)}
+    .invite{padding:28px;border-radius:12px}
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:0;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+    .btn.secondary{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+
+    .info small{display:block;color:white}
+
+    .topics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+    .topic{padding:12px;border-radius:10px;border:1px dashed rgba(51,0,0,0.15);font-size:14px}
+
+    .sidebar .map{height:220px;border-radius:10px;background:linear-gradient(180deg,#ffe5e5,#ffffff);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--accent)}
+    .signup{margin-top:14px}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input[type=text],input[type=email]{width:100%;padding:10px;border-radius:8px;border:1px solid #f5c2c2}
+
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(51,0,0,0.45);display:none;align-items:center;justify-content:center}
+    .modal{background:white;padding:20px;border-radius:12px;max-width:540px;width:92%;box-shadow:0 10px 30px rgba(51,0,0,0.2)}
+    .modal h3{margin-top:0;color:var(--accent)}
+
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .sidebar{order:2}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">❤️</div>
+        <div>
+          <h1>Stand: Métodos Anticonceptivos ⚕️</h1>
+          <p class="lead">Aprende, pregunta y elige con información confiable. ¡Actividad gratuita y abierta! 📖</p>
+        </div>
+      </div>
+      <div class="info">
+        <small>📅 Fecha: <strong id="evtDate">Sábado 25 de octubre de 2025</strong></small>
+        <small>📍 Lugar: <strong id="evtLoc">Plaza Central, Pabellón B</strong></small>
+      </div>
+    </header>
+
+    <main class="hero">
+      <section class="card invite">
+        <h2>¿Por qué venir? 🤔</h2>
+        <p class="lead">En nuestro stand encontrarás información clara y responsable sobre distintos métodos anticonceptivos: cómo funcionan, ventajas, efectos secundarios y la opción que mejor se adapta a ti. 💡</p>
+
+        <div class="topics" aria-hidden>
+          <div class="topic">💊 Píldora anticonceptiva</div>
+          <div class="topic">🧲 DIU / T de cobre</div>
+          <div class="topic">💉 Implante subdérmico</div>
+          <div class="topic">🧴 Preservativos y barreras</div>
+        </div>
+
+        <div class="cta">
+          <button class="btn" id="openDetails">ℹ️ Ver más detalles</button>
+          <button class="btn secondary" id="openRSVP">📝 Reservar un espacio</button>
+        </div>
+
+        <div class="signup" aria-live="polite">
+          <label for="email">📧 Recibe recordatorio (opcional)</label>
+          <input id="email" type="email" placeholder="tu@correo.com" />
+        </div>
+      </section>
+
+      <aside class="card sidebar">
+        <div class="map">🗺️ Mapa / Ubicación</div>
+        <div style="margin-top:12px">
+          <p style="margin:6px 0"><strong>🕘 Horario:</strong> 9:00 — 17:00</p>
+          <p style="margin:6px 0"><strong>👩‍⚕️ Atenciones:</strong> Charlas cada hora • Consejería privada</p>
+          <p style="margin:6px 0">¿Quieres que alguien te atienda en un horario específico? Reserva abajo. 🕑</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <small>🤝 Organiza: Equipo de Salud Sexual • Para más información escribe a <a href="mailto:info@salud.org">info@salud.org</a></small>
+    </footer>
+  </div>
+
+  <!-- Modal: detalles -->
+  <div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <button id="closeModal" style="float:right;border:0;background:none;font-size:18px;cursor:pointer">✕</button>
+      <h3>Detalles del stand 📝</h3>
+      <p>Nuestro equipo profesional responderá tus dudas en un ambiente respetuoso y confidencial. Tendremos materiales informativos 📚, demostraciones de uso y orientación personalizada. 🤗</p>
+      <ul>
+        <li>🗣️ Charlas cortas cada 60 minutos</li>
+        <li>🙋 Consejería individual gratuita</li>
+        <li>📄 Materiales y folletos en papel y digital</li>
+      </ul>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn" id="closeOk">👍 Entendido</button>
+        <button class="btn secondary" id="shareBtn">🔗 Compartir evento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple script para interactividad y validación -->
+  <script>
+    (function(){
+      const backdrop = document.getElementById('backdrop');
+      const openDetails = document.getElementById('openDetails');
+      const closeModal = document.getElementById('closeModal');
+      const closeOk = document.getElementById('closeOk');
+      const openRSVP = document.getElementById('openRSVP');
+      const emailInput = document.getElementById('email');
+      const shareBtn = document.getElementById('shareBtn');
+
+      function showModal(){backdrop.style.display='flex';backdrop.setAttribute('aria-hidden','false');}
+      function hideModal(){backdrop.style.display='none';backdrop.setAttribute('aria-hidden','true');}
+
+      openDetails.addEventListener('click', showModal);
+      closeModal.addEventListener('click', hideModal);
+      closeOk.addEventListener('click', hideModal);
+
+      openRSVP.addEventListener('click', function(){
+        const name = prompt('Tu nombre (opcional):','');
+        const time = prompt('Hora preferida (ej: 10:00):','');
+        const email = emailInput.value.trim();
+
+        if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+          alert('Por favor, ingresa un correo válido o deja el campo vacío. ⚠️');
+          return;
+        }
+
+        const summary = `Gracias${name?(' '+name):''}!\nHemos reservado tu espacio${time?(' a las '+time):''}.${email?('\nTe enviaremos un recordatorio a '+email):''} ✅`;
+        alert(summary);
+      });
+
+      shareBtn.addEventListener('click', function(){
+        const shareData = {title: 'Stand Métodos Anticonceptivos ❤️', text: 'Únete a nuestro stand informativo sobre métodos anticonceptivos. Actividad gratuita. 🙌', url: location.href};
+        if(navigator.share){
+          navigator.share(shareData).catch(()=>alert('No se pudo compartir. ❌'))
+        } else {
+          const text = `${shareData.title}\n${shareData.text}\n${shareData.url}`;
+          navigator.clipboard?.writeText(text).then(()=>alert('Detalles copiados al portapapeles. 📋'))
+            .catch(()=>prompt('Copia manualmente este texto:', text));
+        }
+      });
+
+      emailInput.addEventListener('blur', function(){
+        const v = emailInput.value.trim();
+        if(v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){
+          emailInput.style.borderColor='crimson';
+        } else {
+          emailInput.style.borderColor='';
+        }
+      });
+
+      document.addEventListener('keydown', function(e){if(e.key==='Escape') hideModal();});
+
+    })();
+  </script>
+</body>
+</html>
